@@ -624,7 +624,8 @@ def about():
     body = f'''<section class="wrap section page-head narrow">
   <h1>About VPC Apps</h1>
   <p class="lead">VPC Apps is a small independent studio making bite-size puzzle games. We started in {SITE['founded']}.</p>
-  <p>VPC Apps is a brand of <b>Venture Path Consulting</b>, an independent business registered in India.</p>
+  <p>VPC Apps is the app and games brand of <b>Venture Path Consulting</b>, an independent business registered in India. Venture Path Consulting publishes our games and apps on Google Play and other app marketplaces.</p>
+  <p>Besides games we make small business tools: a free CSV-to-dashboard report tool, a release go/no-go scorecard for Jira and monday.com, and a Google Sheets add-on. Questions about any of them: <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
   <p>Our first {len(live)} games are live on Google Play: {', '.join(E(g['title']) for g in live)}. Shuriken Ricochet and Lantern Chain are next, and you can already play their demos in your browser.</p>
   <h2>What we care about</h2>
   <ul class="checks">
