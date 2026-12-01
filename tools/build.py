@@ -987,6 +987,12 @@ def not_found():
     PAGES.remove('/404.html')
 
 
+# Legacy privacy/data-deletion copies: duplicates of the old site's originals (the
+# ones Google Play links to), so they stay live but out of the sitemap (Search
+# Console 12-01: 'Discovered - currently not indexed' for 7 of them).
+LEGACY = set()
+
+
 def legacy_pages():
     """The old site's per-app privacy and data-deletion pages, same paths, new layout
     (the old site keeps serving the originals that Google Play links to)."""
@@ -1006,10 +1012,11 @@ def legacy_pages():
             game = next((g for g in GAMES if g['slug'] in rel_d), None)
             back = f'<p><a href="/games/{game["slug"]}/">← {E(game["title"])}</a></p>' if game else ''
             page(path, title, f'{title} (VPC Apps).', f'<section class="wrap section narrow prose legacy">{back}{inner}</section>')
+            LEGACY.add(path)
 
 
 def seo_files():
-    urls = ''.join(f'  <url><loc>{SITE["url"]}{p}</loc><lastmod>{DATES[p]["date"]}</lastmod></url>\n' for p in PAGES)
+    urls = ''.join(f'  <url><loc>{SITE["url"]}{p}</loc><lastmod>{DATES[p]["date"]}</lastmod></url>\n' for p in PAGES if p not in LEGACY)
     write('/sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     # The site build scripts share the /tools/ folder with the tool pages: keep them out of search.
     write('/robots.txt', f'User-agent: *\nAllow: /\nDisallow: /tools/*.py\nDisallow: /tools/page_dates.json\n\n'
