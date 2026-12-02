@@ -20,8 +20,8 @@
   "date": "2026-11-01"
  },
  "/contact/": {
-  "hash": "b6aa67b8def9525a",
-  "date": "2026-11-16"
+  "hash": "0294bc1957d33e15",
+  "date": "2026-12-02"
  },
  "/games/": {
   "hash": "44f743a7bbbfa9e4",
@@ -110,6 +110,10 @@
  "/shuriken-ricochet/privacy.html": {
   "hash": "f826c2bb561d5168",
   "date": "2026-12-01"
+ },
+ "/support/": {
+  "hash": "9bee063e25a7cb67",
+  "date": "2026-12-02"
  },
  "/target-tiles/privacy.html": {
   "hash": "1b07325ec4fd0615",

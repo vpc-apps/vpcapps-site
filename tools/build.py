@@ -653,9 +653,31 @@ def contact():
   <div class="panel"><h2>Found a bug?</h2><p>Tell us the game, your device (phone model or browser) and what happened just before. A screenshot helps a lot.</p></div>
   <div class="panel"><h2>Press, partners and portals</h2><p>Logos, screenshots and a fact sheet are in the <a href="/press/">press kit</a>. For publishing or licensing questions, email us with your company name and the game you're interested in.</p></div>
   <div class="panel"><h2>Privacy requests</h2><p>To ask about or delete data related to one of our apps, see that app's privacy policy (linked from its game page) or email us with the app name.</p></div>
-  <p class="muted">We usually answer within two working days.</p>
+  <p class="muted">We usually answer within two working days. Hours and response times: <a href="/support/">support policy</a>.</p>
 </section>'''
     page('/contact/', 'Contact', f'Contact VPC Apps: bug reports, press, partnerships and privacy requests at {e}.', body, active='/contact/')
+
+
+def support():
+    e = SITE['email']
+    body = f'''<section class="wrap section page-head narrow prose">
+  <h1>Support policy</h1>
+  <p class="lead">How and when VPC Apps answers support requests for its business tools (the Go/No-Go Release Scorecard for Jira, the Release Readiness Scorecard for monday.com, the Sheet to Dashboard Report add-on and the CSV to Dashboard Report Actor) and its games.</p>
+  <h2>How to reach us</h2>
+  <p>Email <a href="mailto:{e}">{e}</a> with the app name, your product site (for example your Jira site URL), what you expected and what happened. Screenshots help. Please don't send passwords, API tokens or customer data.</p>
+  <h2>Hours</h2>
+  <p>Monday to Friday, 10:00 to 18:00 India Standard Time (UTC+05:30), excluding Indian public holidays.</p>
+  <h2>Response times</h2>
+  <ul>
+    <li><b>All requests:</b> a first reply within 2 business days.</li>
+    <li><b>Security issues</b> (a suspected vulnerability or data exposure): a first reply within 1 business day; see our <a href="/jira/security/">security policy</a>.</li>
+  </ul>
+  <p>Fixes ship as new app versions through each marketplace. We tell you in the reply when a fix is expected; we can't promise a fix date before we understand the issue.</p>
+  <h2>Scope</h2>
+  <p>Support covers installing, configuring and using our apps, bugs, and questions about how results are calculated. It does not cover the host product itself (Jira, monday.com, Google Sheets, Apify), which is supported by its vendor.</p>
+  <p class="muted">Our apps are currently free. This policy may change if paid plans are introduced; the "Last updated" date in the sitemap shows the latest change.</p>
+</section>'''
+    page('/support/', 'Support policy', 'VPC Apps support policy: hours (Mon-Fri 10:00-18:00 IST), first reply within 2 business days, how to contact us.', body)
 
 
 def press():
@@ -1050,6 +1072,7 @@ def main(argv=None):
     apps()
     about()
     contact()
+    support()
     press()
     privacy()
     jira_pages.build(page)
