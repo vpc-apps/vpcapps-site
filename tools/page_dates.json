@@ -48,8 +48,8 @@
   "date": "2026-11-01"
  },
  "/jira/": {
-  "hash": "d0198af3a1e7e0e7",
-  "date": "2026-11-08"
+  "hash": "19ef15181a3c59ef",
+  "date": "2026-12-03"
  },
  "/jira/privacy/": {
   "hash": "553def40876a16ca",
@@ -144,8 +144,8 @@
   "date": "2026-11-08"
  },
  "/tools/jira-csv-dashboard/": {
-  "hash": "b60f00beebc8a6cc",
-  "date": "2026-11-08"
+  "hash": "2502c2960297425b",
+  "date": "2026-12-03"
  },
  "/tools/sheets-dashboard-report/": {
   "hash": "4cc1cfbc254e2d24",

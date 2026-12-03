@@ -28,6 +28,7 @@ import app_pages  # noqa: E402  (Sheets add-on + monday.com app help pages)
 
 APPS = os.path.normpath(os.path.join(ROOT, '..', 'APPs'))
 E8 = os.path.join(APPS, 'products', 'e8_dashboard')
+FREE_KIT = os.path.join(APPS, 'products', 'release_readiness', 'free_kit', 'Release_GoNoGo_Kit.zip')
 OLD = os.path.normpath(os.path.join(ROOT, '..', 'vpconsulting-apps-site'))
 MARKETING = os.path.join(APPS, 'docs', 'marketing')
 LISTINGS = os.path.join(APPS, 'docs', 'store_listings')
@@ -1055,6 +1056,16 @@ def seo_files():
                                           indent=1) + '\n')
 
 
+def downloads():
+    """Free downloads under /downloads/: the Release Go/No-Go Kit linked from /jira/ (built in the APPs repo)."""
+    dest = os.path.join(ROOT, 'downloads', os.path.basename(FREE_KIT))
+    if os.path.exists(FREE_KIT):
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        shutil.copyfile(FREE_KIT, dest)
+    elif not os.path.exists(dest):
+        raise SystemExit(f'Missing {FREE_KIT}: run tools/build_kit.py in the APPs free_kit folder first')
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if '--assets' in argv:
@@ -1076,6 +1087,7 @@ def main(argv=None):
     press()
     privacy()
     jira_pages.build(page)
+    downloads()
     app_pages.build(page, tool_app_ld, SITE['url'])
     terms()
     legacy_pages()

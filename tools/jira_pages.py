@@ -11,6 +11,8 @@ TRADE_NAME = 'Venture Path Consulting'
 LEGAL_NAME = ''  # not shown: the business name + address identify us (VPC Apps stays anonymous); the legal name goes only into Atlassian's partner verification
 ADDRESS = 'Door No 39-5-40, Muralinagar, Visakhapatnam 530007, Andhra Pradesh, India'
 REPLY_TIME = '2 business days'
+MARKETPLACE = 'https://marketplace.atlassian.com/apps/3471299093/go-no-go-release-scorecard-for-jira'  # listing URL not in the repo yet
+KIT_ZIP = '/downloads/Release_GoNoGo_Kit.zip'  # copied by build.py from APPs/products/release_readiness/free_kit
 
 STYLE = ('<style>.doc table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.95em}'
          '.doc th,.doc td{border:1px solid var(--line,#ddd);padding:8px 10px;text-align:left;vertical-align:top}'
@@ -66,13 +68,25 @@ def docs_body():
     return f'''<section class="wrap section narrow doc page-head">
   <p class="eyebrow">Documentation</p>
   <h1>{APP}</h1>
-  <p class="lead">Know if this release can ship, with the reasons. The app reads a release’s defects in your Jira project and shows GO, AT RISK, NO-GO or NO DATA. It works on Jira Cloud.</p>
-  <p class="muted">Contents: <a href="#setup">Set up</a> · <a href="#team-managed">Team-managed spaces</a> · <a href="#verdicts">How verdicts work</a> · <a href="#rules">Rules, templates and views</a> · <a href="#compare">Compared with the previous release</a> · <a href="#print">Print and share</a> · <a href="#gadget">Dashboard gadget</a> · <a href="#trouble">Troubleshooting</a> · <a href="#data">Your data</a> · <a href="#support">Support</a></p>
+  <p class="lead">Know if this release can ship, with the reasons. The app reads a release’s defects in your Jira project and shows GO, AT RISK, NO-GO or NO DATA. It works on Jira Cloud and is available now on the <a href="{MARKETPLACE}" rel="noopener">Atlassian Marketplace</a>.</p>
+  <p class="muted">Contents: <a href="#free-kit">Free release go/no-go kit</a> · <a href="#setup">Set up</a> · <a href="#team-managed">Team-managed spaces</a> · <a href="#verdicts">How verdicts work</a> · <a href="#rules">Rules, templates and views</a> · <a href="#compare">Compared with the previous release</a> · <a href="#print">Print and share</a> · <a href="#gadget">Dashboard gadget</a> · <a href="#trouble">Troubleshooting</a> · <a href="#data">Your data</a> · <a href="#support">Support</a></p>
 </section>
 <section class="wrap section narrow doc">
+  <div class="panel">
+  <h2 id="free-kit">Free release go/no-go kit</h2>
+  <p>Want to try the rules before you install, or run a go/no-go meeting today? The free kit gives GO, AT RISK or NO-GO, with the reasons, from a Jira CSV export of a release’s bugs. Same six rules and default limits as the app. No sign-up, no email.</p>
+  <ul>
+    <li><b>Checklist workbook</b> for Excel and Google Sheets: paste your Jira export, edit the limits, read the verdict, collect sign-offs.</li>
+    <li><b>Printable sign-off sheet and checklist</b> (PDF, A4 and US Letter) for the meeting.</li>
+    <li><b>Sample Jira export</b> with fictional data, and a short read-me with the Jira filter and columns to export.</li>
+  </ul>
+  <p><a class="btn primary" href="{KIT_ZIP}" download>Download the kit (ZIP)</a></p>
+  <p>Want this automatic inside Jira? <a href="{MARKETPLACE}" rel="noopener">Install Go/No-Go Release Scorecard from the Atlassian Marketplace</a>.</p>
+  </div>
+
   <h2 id="setup">Set up</h2>
   <ol class="steps">
-    <li>A Jira admin installs the app from the Atlassian Marketplace.</li>
+    <li>A Jira admin installs the app from the <a href="{MARKETPLACE}" rel="noopener">Atlassian Marketplace</a>.</li>
     <li>Open your project. <b>{SHORT}</b> appears as a tab in the project’s navigation (in some layouts under <b>Apps</b> or the <b>+</b> next to the tabs).</li>
     <li>Pick a release. The first one offered is the next unreleased release.</li>
   </ol>

@@ -95,7 +95,7 @@ TOOLS = [
                ('How many issues can I analyse?', 'The tool reads the first 5,000 rows of each file. Jira Cloud exports up to 10,000 issues at a time; for bigger projects, export one file per quarter or per project.'),
                ('Can I break the numbers down by a custom field?', 'Yes. Custom fields appear in the export as "Custom field (Name)". Pick one, such as Severity, Root cause or Environment, under "Extra breakdown" to see open issues by that field.'),
                ('How do I share the report?', 'Use "Download shareable report" for a single file you can attach to an email, or "Print / PDF" and save as PDF.')],
-         extra='<div class="panel"><h2>Coming next: inside Jira</h2><p>We\'re building a Jira Cloud app that shows a release-readiness scorecard and this summary live inside Jira, with no export needed. <a href="/contact/">Email us</a> if you\'d like to hear when it\'s out.</p></div>'),
+         extra='<div class="panel"><h2>Now inside Jira: Go/No-Go Release Scorecard</h2><p>Our Jira Cloud app shows a GO / AT RISK / NO-GO verdict for a release, with the reasons, live inside Jira, with no export needed. It is available now on the <a href="https://marketplace.atlassian.com/apps/3471299093/go-no-go-release-scorecard-for-jira" rel="noopener">Atlassian Marketplace</a>. Read the <a href="/jira/">documentation</a>, or get the <a href="/jira/#free-kit">free release go/no-go kit</a>.</p></div>'),
     dict(t='etsy', slug='etsy-profit-dashboard', short='Etsy profit dashboard',
          title='Etsy profit calculator from your Etsy CSV files',
          h1='See your true Etsy profit from your own CSV files',
